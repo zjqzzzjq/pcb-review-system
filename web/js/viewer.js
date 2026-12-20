@@ -1,5 +1,6 @@
 import {state} from "./state.js";
 import {colorMask} from "./overlay.js";
+import {clearPixelDifference,pixelDifference} from "./pixel-difference.js";
 
 let resizeObserver=null;
 let renderFrame=0;
@@ -36,7 +37,10 @@ export function hitTest(candidates,view,sx,sy){
  return hits[0]||null;
 }
 
-function activeCandidates(){return(state.task?.candidates||[]).filter(candidate=>candidate.active);}
+function visibleCandidates(){
+ const allBoxes=state.overlay.mode!=="pixels"||state.overlay.showBoxes;
+ return(state.task?.candidates||[]).filter(c=>c.active&&(allBoxes||c.source==="manual"||c.id===state.selectedId));
+}
 function fitScale(canvas){return Math.min(canvas.clientWidth/state.task.images.template.width,canvas.clientHeight/state.task.images.template.height)*.96;}
 
 export function focusCandidate(candidate){
@@ -53,7 +57,7 @@ export function scheduleRender(){
  renderFrame=requestAnimationFrame(()=>{renderFrame=0;drawAll();});
 }
 
-async function drawCanvas(canvas,image){
+async function drawCanvas(canvas,image,pixels){
  if(!canvas||!state.task)return;
  const cssWidth=canvas.clientWidth,cssHeight=canvas.clientHeight,dpr=window.devicePixelRatio||1;
  if(cssWidth<=0||cssHeight<=0)return;
@@ -72,14 +76,18 @@ async function drawCanvas(canvas,image){
  const {scale,tx,ty}=state.viewport;
  context.imageSmoothingEnabled=scale<=1;
  context.drawImage(image,0,0,width,height,tx,ty,width*scale,height*scale);
- const [missingTint,extraTint]=await Promise.all([colorMask(state.images.missing,"missing"),colorMask(state.images.extra,"extra")]);
- if(state.overlay.mode!=="off"){
+ if(state.overlay.mode==="pixels"&&pixels){
+  context.globalAlpha=state.overlay.opacity;
+  context.drawImage(pixels,0,0,width,height,tx,ty,width*scale,height*scale);
+  context.globalAlpha=1;
+ }else if(["all","missing","extra"].includes(state.overlay.mode)){
+  const [missingTint,extraTint]=await Promise.all([colorMask(state.images.missing,"missing"),colorMask(state.images.extra,"extra")]);
   context.globalAlpha=state.overlay.opacity;
   if(["all","missing"].includes(state.overlay.mode)&&missingTint)context.drawImage(missingTint,0,0,width,height,tx,ty,width*scale,height*scale);
   if(["all","extra"].includes(state.overlay.mode)&&extraTint)context.drawImage(extraTint,0,0,width,height,tx,ty,width*scale,height*scale);
   context.globalAlpha=1;
  }
- for(const candidate of activeCandidates()){
+ for(const candidate of visibleCandidates()){
   const box=candidate.bbox,a=imageToScreen(state.viewport,box.x1,box.y1),b=imageToScreen(state.viewport,box.x2,box.y2);
   const selected=candidate.id===state.selectedId,review=candidate.review?.status||"pending";
   const statusColor=review==="confirmed"?"#52c41a":review==="rejected"?"#8c8c8c":"#faad14";
@@ -126,9 +134,15 @@ function drawAll(){
   const label=document.getElementById(id);
   if(label){label.hidden=Boolean(image);label.textContent=state.canvasError?"图像加载失败":"正在加载图像…";}
  }
+ let layer=null;
+ if(state.overlay.mode==="pixels"&&state.images.aligned&&document.querySelector("#canvas-aligned")){
+  layer=pixelDifference(state.task,state.images,state.overlay.minDelta,scheduleRender);
+  document.querySelector("#pixel-count").textContent=layer.message;
+  document.querySelector("#pixel-retry").hidden=!layer.failed;
+ }
  Promise.all([
   drawCanvas(document.querySelector("#canvas-template"),state.images.template),
-  drawCanvas(document.querySelector("#canvas-aligned"),state.images.aligned),
+  drawCanvas(document.querySelector("#canvas-aligned"),state.images.aligned,layer?.image),
  ]).catch(()=>{
   const firstError=!state.canvasError;
   state.canvasError="图像加载失败，请刷新重试";
@@ -212,7 +226,7 @@ export function initViewer({onSelect,onManual,onError}){
     scheduleRender();
    }else if(!current.moved){
     const point=pointerPosition(event,canvas);
-    selectCallback?.(hitTest(activeCandidates(),state.viewport,point.x,point.y)?.id||null);
+    selectCallback?.(hitTest(visibleCandidates(),state.viewport,point.x,point.y)?.id||null);
    }
    drag=null;
   });
@@ -245,4 +259,4 @@ export function zoomBy(factor=1.25){
  zoomTo(scale);
 }
 
-export function resetViewer(){resizeObserver?.disconnect();resizeObserver=null;document.body.classList.remove("space-pan");spaceDown=false;}
+export function resetViewer(){resizeObserver?.disconnect();resizeObserver=null;clearPixelDifference();document.body.classList.remove("space-pan");spaceDown=false;}

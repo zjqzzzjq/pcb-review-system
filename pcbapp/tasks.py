@@ -877,6 +877,41 @@ class TaskService:
             raise ServiceError("IMAGE_NOT_FOUND", 404, "当前任务没有该图像", {"kind": kind})
         return path, "image/png"
 
+    def comparison_template(self, task_id: str) -> np.ndarray:
+        path, _ = self.image_response(task_id, "template")
+        return self._decode_staged(path, "template")
+
+    def pixel_difference(self, task_id: str, min_delta: int,
+                         expected_round: int | None) -> tuple[np.ndarray, int, int]:
+        # 复筛会替换配准产物；一次读取对应同一轮的变换和图像。
+        lock = self._acquire(task_id)
+        try:
+            task = self.store.read_task(task_id)
+            if task["status"] not in ("ok", "no_candidate"):
+                raise ServiceError("IMAGE_NOT_FOUND", 404, "此任务没有可比较的配准图")
+            if expected_round is not None and task["detection"]["round"] != expected_round:
+                raise ServiceError("REVISION_CONFLICT", 409, "任务已复筛，请刷新后查看当前轮次")
+            aligned_path = self.store.artifact_path(task_id, "aligned_test.png")
+            if not aligned_path.is_file():
+                raise ServiceError("IMAGE_NOT_FOUND", 404, "缺少配准图")
+            aligned = self._decode_staged(aligned_path, "test")
+            template = self.comparison_template(task_id)
+            matrix = np.asarray(task["registration"]["matrix"], dtype=np.float64)
+        finally:
+            lock.release()
+
+        height, width = template.shape
+        # 与配准的双线性插值一致。填充或部分使用图外像素的边缘不参与比较。
+        coverage = cv2.warpAffine(np.ones(template.shape, np.float32), matrix,
+                                  (width, height), flags=cv2.INTER_LINEAR)
+        valid = coverage == 1.0
+        changed = (cv2.absdiff(aligned, template) >= min_delta) & valid
+        brighter = aligned > template
+        layer = np.zeros((height, width, 4), dtype=np.uint8)
+        layer[changed & brighter] = (79, 77, 255, 255)   # BGRA 红色
+        layer[changed & ~brighter] = (255, 119, 22, 255)  # 蓝色
+        return layer, int(np.count_nonzero(changed)), int(np.count_nonzero(valid))
+
     # ------------------------------------------------------------------ review writes
     def _check_revision(self, task: dict[str, Any], expected: int | None) -> None:
         if expected is not None and expected != task["revision"]:

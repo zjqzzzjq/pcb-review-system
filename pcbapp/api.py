@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+import cv2
 from fastapi import APIRouter, FastAPI, File, Form, Query, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -184,6 +185,21 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
     def get_image(task_id: str, kind: str) -> FileResponse:
         path, media_type = service.image_response(task_id, kind)
         return FileResponse(path, media_type=media_type, headers={"Cache-Control": "no-store"})
+
+    @api.get("/tasks/{task_id}/comparison/template.png")
+    def get_comparison_template(task_id: str) -> Response:
+        template = service.comparison_template(task_id)
+        _, png = cv2.imencode(".png", template)
+        return Response(png.tobytes(), media_type="image/png", headers={"Cache-Control": "no-store"})
+
+    @api.get("/tasks/{task_id}/comparison/difference.png")
+    def get_pixel_difference(task_id: str, min_delta: int = Query(1, ge=1, le=255),
+                             expected_round: int | None = Query(None, ge=1)) -> Response:
+        layer, changed, compared = service.pixel_difference(task_id, min_delta, expected_round)
+        _, png = cv2.imencode(".png", layer)
+        return Response(png.tobytes(), media_type="image/png", headers={
+            "Cache-Control": "no-store", "X-Changed-Pixels": str(changed), "X-Compared-Pixels": str(compared),
+        })
 
     @api.patch("/tasks/{task_id}/candidates/{cid}")
     def patch_candidate(task_id: str, cid: str, req: CandidatePatchRequest) -> dict[str, Any]:

@@ -72,4 +72,9 @@ body.space-pan .canvas-wrap canvas:active{cursor:grabbing!important}
 .sample-delete-confirm:hover:not(:disabled){background:#962d26;}
 .micro-option{display:flex;align-items:center;gap:.5rem;margin:.75rem 0;color:var(--ink);}
 .micro-option input{width:auto;accent-color:var(--brand);}
+.pixel-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#f6f8fa;font-size:12px;color:#354352}
+.pixel-tools[hidden],.legend[hidden]{display:none}
+.pixel-tools label{display:inline-flex;align-items:center;gap:4px}
+.pixel-tools input[type=number]{width:4.8em;padding:3px 5px;border:1px solid #aebbc8;border-radius:4px}
+.pixel-tools output{font-variant-numeric:tabular-nums}
 .sample-delete-confirm:focus-visible,.sample-delete-overlay button:focus-visible{outline:3px solid #b83a3155;outline-offset:2px;}

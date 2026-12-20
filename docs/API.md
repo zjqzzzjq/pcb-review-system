@@ -203,6 +203,8 @@ curl -sS "http://127.0.0.1:8000/api/tasks/T20261218-153012-a1b2c3"
 curl -sS -o aligned.png "http://127.0.0.1:8000/api/tasks/<task_id>/images/aligned_test"
 ```
 
+对比窗口另提供两个只读接口。 `GET /api/tasks/{task_id}/comparison/template.png` 返回检测器解码的原分辨率灰度模板。 `GET /api/tasks/{task_id}/comparison/difference.png?min_delta=1&expected_round=1` 返回原分辨率透明 PNG。灰度差绝对值达到门槛的像素按变亮（红）、变暗（蓝）着色，图外填充及其插值边界透明。门槛为 1–255，默认 1。响应头 `X-Changed-Pixels` 和 `X-Compared-Pixels` 分别为达到门槛的像素数和有效比较像素数。可选轮次与当前轮次不一致时返回 409，配准失败或没有配准图时返回 404。
+
 ### 3.8 `PATCH /api/tasks/{task_id}/candidates/{cid}`
 
 ```json
