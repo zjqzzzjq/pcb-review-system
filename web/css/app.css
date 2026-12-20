@@ -77,4 +77,6 @@ body.space-pan .canvas-wrap canvas:active{cursor:grabbing!important}
 .pixel-tools label{display:inline-flex;align-items:center;gap:4px}
 .pixel-tools input[type=number]{width:4.8em;padding:3px 5px;border:1px solid #aebbc8;border-radius:4px}
 .pixel-tools output{font-variant-numeric:tabular-nums}
+#detail-summary:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;background:#f6f8fa;color:#354352;font-size:12px}
+#detail-summary span::before{content:"";display:inline-block;width:10px;height:7px;margin-right:5px;border:2px solid #009b9d;vertical-align:middle}
 .sample-delete-confirm:focus-visible,.sample-delete-overlay button:focus-visible{outline:3px solid #b83a3155;outline-offset:2px;}

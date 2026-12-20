@@ -9,6 +9,46 @@ let selectCallback=null;
 let canvasErrorCallback=null;
 let spaceDown=false;
 let keyboardReady=false;
+let detailLayer=null;
+
+function clearDetailBoxes(){
+ detailLayer?.worker?.terminate();
+ detailLayer=null;
+}
+
+function detailBoxes(){
+ const {task,images}=state;
+ const key=`${task.task_id}/${task.revision}/${task.detection.round}`;
+ if(detailLayer?.key===key&&detailLayer.images===images)return detailLayer;
+ clearDetailBoxes();
+ const layer={key,images,boxes:[],message:"正在查找补充差异…",failed:false};
+ detailLayer=layer;
+ const active=task.candidates.filter(c=>c.active);
+ const algorithmCount=active.filter(c=>c.source==="algorithm").length;
+ const manualCount=active.length-algorithmCount;
+ const cfg=task.detection.params?.detect||{};
+ const finish=({boxes,error})=>{
+  if(detailLayer!==layer)return;
+  layer.worker?.terminate();layer.worker=null;
+  layer.failed=Boolean(error);
+  layer.boxes=boxes||[];
+  layer.message=error?"补充框加载失败，请重试":`算法候选 ${algorithmCount} 个 · 补充差异 ${boxes.length} 处${manualCount?` · 人工框 ${manualCount} 个`:""}`;
+  scheduleRender();
+ };
+ (async()=>{
+  try{
+   const worker=new Worker(new URL("./detail-worker.js",import.meta.url),{type:"module"});
+   layer.worker=worker;
+   worker.onmessage=event=>finish(event.data);
+   worker.onerror=()=>finish({error:true});
+   const [template,aligned]=await Promise.all([createImageBitmap(images.template),createImageBitmap(images.aligned)]);
+   if(detailLayer!==layer||!layer.worker){template.close();aligned.close();return;}
+   worker.postMessage({template,aligned,matrix:task.registration.matrix,reviewBoxes:active.map(c=>c.bbox),
+     copperThreshold:cfg.copper_threshold??128,brightCopper:cfg.copper_is_bright??false},[template,aligned]);
+  }catch{finish({error:true});}
+ })();
+ return layer;
+}
 
 export function imageToScreen(view,ix,iy){return{x:ix*view.scale+view.tx,y:iy*view.scale+view.ty};}
 export function screenToImage(view,sx,sy){return{x:(sx-view.tx)/view.scale,y:(sy-view.ty)/view.scale};}
@@ -57,7 +97,7 @@ export function scheduleRender(){
  renderFrame=requestAnimationFrame(()=>{renderFrame=0;drawAll();});
 }
 
-async function drawCanvas(canvas,image,pixels){
+async function drawCanvas(canvas,image,pixels,details){
  if(!canvas||!state.task)return;
  const cssWidth=canvas.clientWidth,cssHeight=canvas.clientHeight,dpr=window.devicePixelRatio||1;
  if(cssWidth<=0||cssHeight<=0)return;
@@ -86,6 +126,16 @@ async function drawCanvas(canvas,image,pixels){
   if(["all","missing"].includes(state.overlay.mode)&&missingTint)context.drawImage(missingTint,0,0,width,height,tx,ty,width*scale,height*scale);
   if(["all","extra"].includes(state.overlay.mode)&&extraTint)context.drawImage(extraTint,0,0,width,height,tx,ty,width*scale,height*scale);
   context.globalAlpha=1;
+ }
+ if(details){
+  context.save();context.strokeStyle="#009b9d";context.lineWidth=1.5;
+  context.beginPath();
+  for(const box of details){
+   const x=box.x1*scale+tx,y=box.y1*scale+ty;
+   const w=(box.x2-box.x1)*scale,h=(box.y2-box.y1)*scale;
+   if(x+w>=0&&y+h>=0&&x<=cssWidth&&y<=cssHeight)context.rect(x,y,w,h);
+  }
+  context.stroke();context.restore();
  }
  for(const candidate of visibleCandidates()){
   const box=candidate.bbox,a=imageToScreen(state.viewport,box.x1,box.y1),b=imageToScreen(state.viewport,box.x2,box.y2);
@@ -140,9 +190,17 @@ function drawAll(){
   document.querySelector("#pixel-count").textContent=layer.message;
   document.querySelector("#pixel-retry").hidden=!layer.failed;
  }
+ let details=null;
+ if(state.overlay.mode==="detail"&&state.images.aligned&&document.querySelector("#canvas-aligned")&&state.task){
+  const result=detailBoxes();
+  document.querySelector("#detail-count").textContent=result.message;
+  const retry=document.querySelector("#detail-retry");retry.hidden=!result.failed;
+  retry.onclick=()=>{clearDetailBoxes();scheduleRender();};
+  details=result.boxes;
+ }
  Promise.all([
-  drawCanvas(document.querySelector("#canvas-template"),state.images.template),
-  drawCanvas(document.querySelector("#canvas-aligned"),state.images.aligned,layer?.image),
+  drawCanvas(document.querySelector("#canvas-template"),state.images.template,null,details),
+  drawCanvas(document.querySelector("#canvas-aligned"),state.images.aligned,layer?.image,details),
  ]).catch(()=>{
   const firstError=!state.canvasError;
   state.canvasError="图像加载失败，请刷新重试";
@@ -259,4 +317,4 @@ export function zoomBy(factor=1.25){
  zoomTo(scale);
 }
 
-export function resetViewer(){resizeObserver?.disconnect();resizeObserver=null;clearPixelDifference();document.body.classList.remove("space-pan");spaceDown=false;}
+export function resetViewer(){resizeObserver?.disconnect();resizeObserver=null;clearPixelDifference();clearDetailBoxes();document.body.classList.remove("space-pan");spaceDown=false;}
