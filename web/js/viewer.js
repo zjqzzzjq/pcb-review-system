@@ -97,6 +97,16 @@ export function scheduleRender(){
  renderFrame=requestAnimationFrame(()=>{renderFrame=0;drawAll();});
 }
 
+function strokeBoxPath(context,color,selected=false){
+ const width=selected?3:1.5;
+ context.strokeStyle="#101712";
+ context.lineWidth=width+2;
+ context.stroke();
+ context.strokeStyle=color;
+ context.lineWidth=width;
+ context.stroke();
+}
+
 async function drawCanvas(canvas,image,pixels,details){
  if(!canvas||!state.task)return;
  const cssWidth=canvas.clientWidth,cssHeight=canvas.clientHeight,dpr=window.devicePixelRatio||1;
@@ -128,14 +138,15 @@ async function drawCanvas(canvas,image,pixels,details){
   context.globalAlpha=1;
  }
  if(details){
-  context.save();context.strokeStyle="#009b9d";context.lineWidth=1.5;
+  context.save();
   context.beginPath();
   for(const box of details){
    const x=box.x1*scale+tx,y=box.y1*scale+ty;
    const w=(box.x2-box.x1)*scale,h=(box.y2-box.y1)*scale;
-   if(x+w>=0&&y+h>=0&&x<=cssWidth&&y<=cssHeight)context.rect(x,y,w,h);
+   if(x+w>=0&&y+h>=0&&x<=cssWidth&&y<=cssHeight)context.rect(x+.5,y+.5,w,h);
   }
-  context.stroke();context.restore();
+  strokeBoxPath(context,"#a6efeb");
+  context.restore();
  }
  for(const candidate of visibleCandidates()){
   const box=candidate.bbox,a=imageToScreen(state.viewport,box.x1,box.y1),b=imageToScreen(state.viewport,box.x2,box.y2);
@@ -145,12 +156,9 @@ async function drawCanvas(canvas,image,pixels,details){
   context.save();
   context.lineJoin="miter";
   context.setLineDash(review==="rejected"?[4,3]:[]);
-  context.strokeStyle="#101712";
-  context.lineWidth=(selected?3:1.5)+2;
-  context.strokeRect(a.x+.5,a.y+.5,b.x-a.x,b.y-a.y);
-  context.strokeStyle=color;
-  context.lineWidth=selected?3:1.5;
-  context.strokeRect(a.x+.5,a.y+.5,b.x-a.x,b.y-a.y);
+  context.beginPath();
+  context.rect(a.x+.5,a.y+.5,b.x-a.x,b.y-a.y);
+  strokeBoxPath(context,color,selected);
   context.setLineDash([]);
   if(candidate.source==="manual"){
    context.fillStyle=statusColor;
