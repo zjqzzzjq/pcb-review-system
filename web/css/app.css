@@ -70,4 +70,6 @@ body.space-pan .canvas-wrap canvas:active{cursor:grabbing!important}
 .sample-delete-warning{margin:16px 0 8px;padding:13px 14px;border:1px solid #e8a39a;border-radius:8px;background:#fff0ed;color:#9f2f26;font-size:15px;font-weight:750;}
 .sample-delete-confirm{padding:9px 13px;border:1px solid #aa3028;border-radius:8px;background:#b83a31;color:#fff;font-weight:700;}
 .sample-delete-confirm:hover:not(:disabled){background:#962d26;}
+.micro-option{display:flex;align-items:center;gap:.5rem;margin:.75rem 0;color:var(--ink);}
+.micro-option input{width:auto;accent-color:var(--brand);}
 .sample-delete-confirm:focus-visible,.sample-delete-overlay button:focus-visible{outline:3px solid #b83a3155;outline-offset:2px;}

@@ -36,6 +36,11 @@ function renderHomeOptimized(){
  resetViewer();homeUploadReady=false;
  app.innerHTML=`<div class="workspace-heading"><div><div class="breadcrumb">工作区 <span>/</span> 检查任务</div><h1>检查任务</h1><p>上传一组图像开始复核，或从样例和最近任务继续。</p></div><span class="local-state"><i></i>本地工作区</span></div><div class="home-layout"><div class="home-main"><section class="card upload-card"><div class="section-heading"><div><h2>新建检查</h2><p>模板图作为合格参考，待检图为需要检查的电路板。</p></div><span class="file-rule">PNG · JPG · BMP · TIF</span></div><div class="upload-grid"><label class="dropzone" id="drop-template"><span class="drop-icon">＋</span><strong>模板图</strong><span class="slot-hint">合格参考图</span><span id="template-name">选择或拖放图像文件</span><input id="template-file" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff"></label><label class="dropzone" id="drop-test"><span class="drop-icon">＋</span><strong>待检图</strong><span class="slot-hint">待检查的图像</span><span id="test-name">选择或拖放图像文件</span><input id="test-file" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff"></label></div><div class="form-row"><div class="field"><label for="task-name">任务名称 <span class="subtle">可选</span></label><input id="task-name" maxlength="100" placeholder="留空则使用模板文件名"></div><div class="upload-limit">单张最大 20 MB</div></div><div id="create-error"></div><button id="create-task" class="btn primary" disabled>开始检查</button></section><section class="card recent-card"><div class="section-heading"><div><h2>最近任务</h2><p>当前浏览器记录的任务</p></div><span class="section-count">最多 10 条</span></div><div id="recent" class="recent-list"></div></section></div><aside class="home-side"><section class="card samples-card"><div class="section-heading"><div><h2>内置样例</h2><p>使用项目样例快速查看流程</p></div></div><div id="samples" class="sample-list"></div></section><section class="help-card"><div class="help-title">复核流程</div><div class="help-steps"><span>上传图像</span><i>→</i><span>检查候选</span><i>→</i><span>保存结论</span></div><p>在任务页可同步查看模板图与配准后的待检图。</p></section></aside></div>`;
  const inputs={template:app.querySelector("#template-file"),test:app.querySelector("#test-file")};
+ const hintLabel=el("label","micro-option");
+ const hintInput=el("input");hintInput.type="checkbox";hintInput.checked=Boolean(state.home.microHints);
+ hintInput.addEventListener("change",()=>{state.home.microHints=hintInput.checked;});
+ hintLabel.append(hintInput,document.createTextNode("附加孤立微点提示（1–4 像素，适用于上传和样例）"));
+ app.querySelector("#create-error").before(hintLabel);
  const files={template:null,test:null};
  const errorText=app.querySelector("#create-error");
  const clearErrors=()=>{app.querySelectorAll(".slot-error").forEach(n=>n.remove());errorText.replaceChildren();};
@@ -52,6 +57,7 @@ function renderHomeOptimized(){
   if(state.home.creating||!files.template||!files.test)return;
   setHomeCreating(true,Boolean(files.template&&files.test));state.home.createError=null;
   const formData=new FormData();formData.append("template",files.template);formData.append("test",files.test);
+  formData.append("micro_hints",String(hintInput.checked));
   const name=app.querySelector("#task-name").value.trim();if(name)formData.append("name",name);
   try{createTask(await apiUploadTask(formData));}
   catch(error){setHomeCreating(false,Boolean(files.template&&files.test));const details=error.details||{};let message=errorMessage(error);if(error.code==="SIZE_MISMATCH"&&details.template&&details.test)message=`模板图 ${details.template.width}×${details.template.height}，待检图 ${details.test.width}×${details.test.height}，请选择同一区域、同一尺寸的两张图。`;state.home.createError={code:error.code,message,field:details.field||null};errorText.replaceChildren(el("div","error-box",message));if(["IMAGE_DECODE_FAILED","UNSUPPORTED_FORMAT","FILE_TOO_LARGE"].includes(error.code)&&details.field){const slot=app.querySelector(details.field==="template"?"#drop-template":"#drop-test"),slotError=el("div","error-box",`${details.field==="template"?"模板图":"待检图"}：${message}`);slotError.classList.add("slot-error");slot.append(slotError);}}
@@ -77,7 +83,7 @@ function renderSamples(){
   const actions=el("div","sample-actions"),use=el("button","btn secondary","用此样例检查"),remove=el("button","btn sample-delete","删除");
   meta.append(title,document.createTextNode(" "),badge,el("p","",sample.description||""),el("small","subtle",sample.attribution||""));
   use.disabled=state.home.creating;remove.disabled=state.home.creating;
-  use.addEventListener("click",async()=>{if(state.home.creating)return;setHomeCreating(true);try{createTask(await apiPost("/api/tasks/from-sample",{sample_id:sample.sample_id}));}catch(error){setHomeCreating(false);use.after(el("div","error-box",errorMessage(error)));}});
+  use.addEventListener("click",async()=>{if(state.home.creating)return;setHomeCreating(true);try{createTask(await apiPost("/api/tasks/from-sample",{sample_id:sample.sample_id,micro_hints:Boolean(state.home.microHints)}));}catch(error){setHomeCreating(false);use.after(el("div","error-box",errorMessage(error)));}});
   remove.addEventListener("click",()=>{if(!state.home.creating)openSampleDeleteDialog(sample,remove);});
   actions.append(use,remove);row.append(meta,actions);samples.append(row);
  }

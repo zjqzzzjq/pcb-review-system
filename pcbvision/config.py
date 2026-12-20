@@ -19,12 +19,18 @@ DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "defau
 
 DEFAULTS: dict[str, dict[str, Any]] = {
     "detect": {
+        "candidate_method": "topology_v1",
+        "micro_hints": False,
+        "copper_threshold": 128,
+        "edge_tolerance_px": 4,
+        "context_padding_px": 14,
+        "min_review_side_px": 36,
         "copper_is_bright": False,
         "diff_threshold": 40.0,
         "smooth_ksize": 3,
-        "min_area_px": 12,
+        "min_area_px": 4,
         "max_area_px": 4000,
-        "merge_gap_px": 2,
+        "merge_gap_px": 1,
         "border_margin_px": 4,
         "polarity_mixed_ratio": 0.20,
         "close_ksize": 3,
@@ -60,6 +66,11 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     },
 }
 
+# 已保存任务的参数参与哈希，复筛时需按原字段集和原默认值重建。
+_TOPOLOGY_KEYS = {"candidate_method", "micro_hints", "copper_threshold", "edge_tolerance_px",
+                  "context_padding_px", "min_review_side_px"}
+_LEGACY_DETECT = {k: v for k, v in DEFAULTS["detect"].items() if k not in _TOPOLOGY_KEYS}
+_LEGACY_DETECT.update(min_area_px=12, merge_gap_px=2)
 
 def _is_number(v: Any) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -84,6 +95,13 @@ def _validate(cfg: dict[str, dict[str, Any]]) -> None:
     c = cfg["calibration"]
     lim = cfg["limits"]
 
+    if "candidate_method" in d:
+        _check(d["candidate_method"] == "topology_v1", "detect.candidate_method", "应为 topology_v1 或 legacy")
+        _check(_is_bool(d["micro_hints"]), "detect.micro_hints", "必须为布尔值")
+        _check(_is_int(d["copper_threshold"]) and 1 <= d["copper_threshold"] <= 255,
+               "detect.copper_threshold", "必须为 1 至 255 的整数")
+        for key in ("edge_tolerance_px", "context_padding_px", "min_review_side_px"):
+            _check(_is_int(d[key]) and d[key] >= 0, f"detect.{key}", "必须为非负整数")
     _check(_is_bool(d["copper_is_bright"]), "detect.copper_is_bright", "必须为布尔值")
     _check(_is_number(d["diff_threshold"]) and d["diff_threshold"] > 0, "detect.diff_threshold", "必须为大于 0 的数值")
     _check(_is_int(d["smooth_ksize"]) and d["smooth_ksize"] >= 1 and d["smooth_ksize"] % 2 == 1,
@@ -133,8 +151,8 @@ def _validate(cfg: dict[str, dict[str, Any]]) -> None:
     _check(_is_int(lim["min_image_side"]) and lim["min_image_side"] >= 1, "limits.min_image_side", "必须为正整数")
 
 
-def _merge_section(name: str, given: dict[str, Any] | None) -> dict[str, Any]:
-    merged = copy.deepcopy(DEFAULTS[name])
+def _merge_section(name: str, given: dict[str, Any] | None, defaults: dict | None = None) -> dict[str, Any]:
+    merged = copy.deepcopy(DEFAULTS[name] if defaults is None else defaults)
     if not given:
         return merged
     if not isinstance(given, dict):
@@ -156,7 +174,15 @@ class DetectConfig:
 
     def __init__(self, detect: dict | None = None, register: dict | None = None,
                  calibration: dict | None = None, limits: dict | None = None):
-        self.detect = _merge_section("detect", detect)
+        legacy = isinstance(detect, dict) and (
+            detect.get("candidate_method") == "legacy" or
+            (_LEGACY_DETECT.keys() <= detect.keys() and _TOPOLOGY_KEYS.isdisjoint(detect))
+        )
+        if legacy:
+            self.detect = _merge_section("detect", {k: v for k, v in detect.items() if k != "candidate_method"},
+                                         _LEGACY_DETECT)
+        else:
+            self.detect = _merge_section("detect", detect)
         self.register = _merge_section("register", register)
         self.calibration = _merge_section("calibration", calibration)
         self.limits = _merge_section("limits", limits)

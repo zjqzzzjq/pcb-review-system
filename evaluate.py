@@ -187,6 +187,8 @@ def compute_metrics(per_image: list[dict], tau: float) -> dict:
 
     return {
         "iou_threshold": float(tau),
+        **({"core_centers_in_gt": sum(r["core_centers_in_gt"] for r in per_image)}
+           if per_image and all("core_centers_in_gt" in r for r in per_image) else {}),
         "n_images": n,
         "n_gt": total_gt,
         "n_cand": total_cand,
@@ -234,6 +236,24 @@ def _gt_bbox(box: GTBox) -> tuple[int, int, int, int]:
     return (int(box.x1), int(box.y1), int(box.x2), int(box.y2))
 
 
+def _match_core_centers(candidates, gts):
+    """不使用复核框尺寸，将落入标注的核心中心按中心间距离一对一分配。"""
+    pairs = []
+    for ci, candidate in enumerate(candidates):
+        x, y, r, b = candidate.core_bbox
+        cx, cy = (x + r) / 2, (y + b) / 2
+        for gi, (l, t, u, v) in enumerate(gts):
+            if l <= cx < u and t <= cy < v:
+                distance = (cx - (l + u) / 2) ** 2 + (cy - (t + v) / 2) ** 2
+                pairs.append((distance, ci, gi))
+    taken, covered = set(), set()
+    for _, ci, gi in sorted(pairs):
+        if ci not in taken and gi not in covered:
+            taken.add(ci)
+            covered.add(gi)
+    return len(covered)
+
+
 def evaluate_detection(
     pair: Pair,
     result,
@@ -270,6 +290,8 @@ def evaluate_detection(
         tp_by_type[box.type_name] += 1
     gt_by_type = Counter(box.type_name for box in pair.gt)
     return {
+        **({"core_centers_in_gt": _match_core_centers(result.candidates, gts)}
+           if getattr(result, "params", {}).get("detect", {}).get("candidate_method") == "topology_v1" else {}),
         "pair_id": pair.pair_id,
         "n_gt": n_gt,
         "n_cand": n_cand,
@@ -730,6 +752,11 @@ def render_markdown(result: dict) -> str:
     )
     lines.append("")
 
+    primary = next(iter(metrics.values()), {})
+    if "core_centers_in_gt" in primary:
+        lines.append(f"按证据核心外接框的中心落入标注、一对一匹配，覆盖 "
+                     f"{primary['core_centers_in_gt']}/{primary['n_gt']} 个标注。此指标独立于复核框尺寸。")
+        lines.append("")
     lines.append("## 分类型召回")
     lines.append("")
     for key, m in metrics.items():

@@ -60,7 +60,10 @@ def test_unknown_keys_ignored():
         ("detect", "smooth_ksize", 4),
         ("detect", "smooth_ksize", 0),
         ("detect", "min_area_px", 0),
-        ("detect", "max_area_px", 5),            # max_area_px < min_area_px
+        ("detect", "max_area_px", DEFAULTS["detect"]["min_area_px"]),
+        ("detect", "candidate_method", "invalid"),
+        ("detect", "edge_tolerance_px", -1),
+        ("detect", "micro_hints", 1),
         ("detect", "merge_gap_px", -1),
         ("detect", "border_margin_px", -1),
         ("detect", "polarity_mixed_ratio", 1.5),

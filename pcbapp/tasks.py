@@ -164,6 +164,7 @@ def _candidate_from_detection(raw: dict[str, Any], round_no: int, now: str) -> d
     bbox = raw["bbox"]
     return {
         "id": str(raw["id"]),
+        **({"core_bbox": dict(raw["core_bbox"])} if raw.get("core_bbox") else {}),
         "source": "algorithm",
         "round": int(round_no),
         "active": True,
@@ -340,10 +341,10 @@ class TaskService:
     # ------------------------------------------------------------------ creation
     def create_from_upload(self, template_bytes: bytes | None, template_name: str | None,
                            test_bytes: bytes | None, test_name: str | None,
-                           name: str | None = None) -> dict[str, Any]:
-        return self._create_task(template_bytes, template_name, test_bytes, test_name, name)
+                           name: str | None = None, micro_hints: bool | None = None) -> dict[str, Any]:
+        return self._create_task(template_bytes, template_name, test_bytes, test_name, name, micro_hints)
 
-    def create_from_sample(self, sample_id: str) -> dict[str, Any]:
+    def create_from_sample(self, sample_id: str, micro_hints: bool | None = None) -> dict[str, Any]:
         index_path = self.settings.samples_dir / "index.json"
         try:
             index = self.store_json(index_path)
@@ -381,7 +382,8 @@ class TaskService:
             raise ServiceError("SAMPLE_NOT_FOUND", 404, "样例文件不存在或不可读", {"sample_id": sample_id}) from exc
         title = sample.get("title")
         display_name = title if isinstance(title, str) and title.strip() else "未命名任务"
-        return self._create_task(template_bytes, paths["template"].name, test_bytes, paths["test"].name, display_name)
+        return self._create_task(template_bytes, paths["template"].name, test_bytes, paths["test"].name,
+                                 display_name, micro_hints)
 
     @staticmethod
     def store_json(path: Path) -> Any:
@@ -390,7 +392,7 @@ class TaskService:
 
     def _create_task(self, template_bytes: bytes | None, template_name: str | None,
                      test_bytes: bytes | None, test_name: str | None,
-                     name: str | None) -> dict[str, Any]:
+                     name: str | None, micro_hints: bool | None = None) -> dict[str, Any]:
         # 1) 缺字段优先于一切格式校验。
         if template_bytes is None:
             raise ServiceError("FILE_MISSING", 400, "缺少模板图文件", {"field": "template"})
@@ -460,6 +462,14 @@ class TaskService:
                 logger.error("加载检测配置失败：\n%s", traceback.format_exc())
                 raise ServiceError("INTERNAL_ERROR", 500, "服务器内部错误")
 
+            if micro_hints is not None:
+                if micro_hints and cfg.detect.get("candidate_method") != "topology_v1":
+                    raise ServiceError("INVALID_REQUEST", 400, "当前检测配置不支持微点提示")
+                if micro_hints and cfg.detect["min_area_px"] > 4:
+                    raise ServiceError("INVALID_REQUEST", 400, "当前最小面积设置已过滤 1–4 像素的微点")
+                # cfg is loaded afresh for this task. Round snapshots retain this choice.
+                if "micro_hints" in cfg.detect:
+                    cfg.detect["micro_hints"] = micro_hints
             lock = self._task_lock(task_id)
             lock.acquire()
             try:
