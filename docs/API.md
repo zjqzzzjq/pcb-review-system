@@ -99,7 +99,7 @@
 每次读取当前配置计算哈希（不包含 `calibration`、`limits`）；配置读取失败不影响存活，返回 `config_hash=""`、`status="ok"`。
 
 ```json
-{"status":"ok","version":"1.0.0","config_hash":"50ef4f4ddab39bf6"}
+{"status":"ok","version":"1.0.0","config_hash":"37e154ddf662f07f"}
 ```
 
 ### 3.2 `GET /api/samples`

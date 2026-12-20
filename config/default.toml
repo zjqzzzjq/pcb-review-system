@@ -24,6 +24,9 @@ score_weights = [0.4, 0.3, 0.3]
 max_candidates = 300
 
 [register]
+# 半分辨率求 ECC，使用全分辨率验收。低相位响应超限时须再验证局部匹配。
+ecc_downscale = 2
+min_phase_response = 0.30
 enabled = true
 highpass_sigma = 8.0
 min_shift_px = 0.5

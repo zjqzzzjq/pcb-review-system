@@ -69,6 +69,6 @@ $env:DEEPPCB_ROOT = "D:\datasets\DeepPCB"
 .\.venv\Scripts\python.exe evaluate.py --split dev --limit 10 --out data/eval/dev_smoke.json
 ```
 
-默认配置针对 DeepPCB 的暗铜成像。官方测试集 500 对图上，IoU ≥ 0.5 的召回率为 **93.34%**，精确率为 **92.69%**，每图平均误报 **0.462**。在首页勾选“附加孤立微点提示”可以检查平坦区 1–4 像素的局部变化。上述正式成绩使用默认配置，微点选项的受控实验另列。样例来自 DeepPCB，限课程研究使用。[新版评估与复现](docs/微小缺陷识别评估.md) · [数据来源与许可](docs/DATA_NOTES.md)
+默认配置针对 DeepPCB 的暗铜成像。在官方测试集 500 对图上，IoU ≥ 0.5 的召回率为 **93.34%**，精确率为 **93.25%**，每图平均误报 **0.424**。首页的“附加孤立微点提示”可检查平坦区 1–4 像素的局部变化，正式测试采用默认关闭状态。样例来自 DeepPCB，限课程研究使用。[本轮修改与对照](修改日志.md) · [测试报告](data/eval/test_register_v2.md) · [数据来源与许可](docs/DATA_NOTES.md)
 
 [操作手册](docs/操作手册.md) · [API 速查](docs/API.md) · [修改日志](修改日志.md) · [项目构建日志](项目构建日志.md)

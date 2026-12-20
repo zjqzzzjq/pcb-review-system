@@ -39,6 +39,8 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "max_candidates": 300,
     },
     "register": {
+        "ecc_downscale": 2,
+        "min_phase_response": 0.30,
         "enabled": True,
         "highpass_sigma": 8.0,
         "min_shift_px": 0.5,
@@ -71,6 +73,8 @@ _TOPOLOGY_KEYS = {"candidate_method", "micro_hints", "copper_threshold", "edge_t
                   "context_padding_px", "min_review_side_px"}
 _LEGACY_DETECT = {k: v for k, v in DEFAULTS["detect"].items() if k not in _TOPOLOGY_KEYS}
 _LEGACY_DETECT.update(min_area_px=12, merge_gap_px=2)
+_NEW_REGISTER_KEYS = {"ecc_downscale", "min_phase_response"}
+_OLD_REGISTER = {k: v for k, v in DEFAULTS["register"].items() if k not in _NEW_REGISTER_KEYS}
 
 def _is_number(v: Any) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -123,6 +127,11 @@ def _validate(cfg: dict[str, dict[str, Any]]) -> None:
     _check(_is_int(d["max_candidates"]) and d["max_candidates"] >= 1, "detect.max_candidates", "必须为不小于 1 的整数")
 
     _check(_is_bool(r["enabled"]), "register.enabled", "必须为布尔值")
+    if "ecc_downscale" in r:
+        _check(_is_int(r["ecc_downscale"]) and r["ecc_downscale"] in (1, 2),
+               "register.ecc_downscale", "必须为 1 或 2")
+        _check(_is_number(r["min_phase_response"]) and 0 <= r["min_phase_response"] <= 1,
+               "register.min_phase_response", "必须在 [0, 1] 内")
     _check(_is_number(r["highpass_sigma"]) and r["highpass_sigma"] > 0, "register.highpass_sigma", "必须大于 0")
     _check(_is_number(r["min_shift_px"]) and r["min_shift_px"] >= 0, "register.min_shift_px", "必须不小于 0")
     _check(_is_number(r["max_shift_px"]) and r["max_shift_px"] > 0, "register.max_shift_px", "必须大于 0")
@@ -183,7 +192,12 @@ class DetectConfig:
                                          _LEGACY_DETECT)
         else:
             self.detect = _merge_section("detect", detect)
-        self.register = _merge_section("register", register)
+        # All historical task snapshots store a complete registration section.
+        # Preserve its old hash and replay path even after a calibration change.
+        old_register = (isinstance(register, dict) and register.keys() == _OLD_REGISTER.keys())
+        if legacy and not (isinstance(register, dict) and _NEW_REGISTER_KEYS.intersection(register)):
+            old_register = True
+        self.register = _merge_section("register", register, _OLD_REGISTER if old_register else None)
         self.calibration = _merge_section("calibration", calibration)
         self.limits = _merge_section("limits", limits)
         _validate(self.to_dict())
