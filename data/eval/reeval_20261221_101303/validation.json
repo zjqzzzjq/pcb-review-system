@@ -1,0 +1,41 @@
+{
+  "artifact_checks": [
+    {
+      "name": "dev_full",
+      "passed": true,
+      "n_images": 1000,
+      "config_hash": "37e154ddf662f07f"
+    },
+    {
+      "name": "test_full",
+      "passed": true,
+      "n_images": 500,
+      "config_hash": "37e154ddf662f07f"
+    },
+    {
+      "name": "dev_noreg",
+      "passed": true,
+      "n_images": 1000,
+      "config_hash": "7f46d71cb6456835"
+    },
+    {
+      "name": "test_noreg",
+      "passed": true,
+      "n_images": 500,
+      "config_hash": "7f46d71cb6456835"
+    },
+    {
+      "name": "dev_calsim",
+      "passed": true,
+      "n_images": 1000,
+      "config_hash": "37e154ddf662f07f"
+    }
+  ],
+  "source_unchanged": true,
+  "calibration_baseline_matches": true,
+  "sample_count": 10,
+  "samples_passed": 10,
+  "failure_examples_reproduced": 6,
+  "supplemental_checks_passed": true,
+  "health_hash_matches": true
+}

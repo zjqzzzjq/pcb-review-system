@@ -1,0 +1,12 @@
+{
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "memory_bytes": 17024741376,
+  "memory_gib": 15.855525970458984,
+  "environment": {
+    "python": "3.12.14",
+    "opencv": "4.14.0",
+    "opencv_threads": 1,
+    "numpy": "2.3.5",
+    "platform": "Windows-11-10.0.22000-SP0"
+  }
+}

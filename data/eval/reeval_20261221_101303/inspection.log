@@ -1,0 +1,320 @@
+========================================================================
+DeepPCB 实测摘要
+========================================================================
+[目录树（前 3 层，每目录最多 5 项）]
+DeepPCB/
+├── PCBData/
+│   ├── group00041/
+│   ├── group12000/
+│   ├── group12100/
+│   ├── group12300/
+│   ├── group13000/
+│   └── …（其余 8 项省略）
+├── evaluation/
+│   ├── gt.zip
+│   ├── readme.txt
+│   ├── rrc_evaluation_funcs.py
+│   └── script.py
+├── fig/
+│   ├── result/
+│   │   └── …（其余 3 项省略）
+│   ├── tools/
+│   ├── CountPCB.png
+│   ├── template.jpg
+│   └── test.jpg
+├── tools/
+│   ├── PCBAnnotationTool/
+│   │   └── …（其余 12 项省略）
+│   ├── examples/
+│   └── README.md
+├── LICENSE
+└── …（其余 1 项省略）
+
+[文件计数（整个数据集根目录）]
+  .jpg: 3017
+  .jpeg: 0
+  .png: 4
+  .txt: 1504
+[文件计数（PCBData/）]
+  .jpg: 3001
+  .jpeg: 0
+  .png: 0
+  .txt: 1502
+
+[图对识别]
+  模板图（*_temp）：1501
+  待检图（*_test 或无后缀）：1500（_test 1500，无后缀 0）
+  标注文件：1500
+  完整图对（模板+待检+标注）：1500
+  只有模板：1；只有待检：0；仅有标注：0
+  图对缺标注：0；缺待检：1；未进入图对的图像：0
+
+[图像属性]
+  全部模板解码失败：0
+  模板尺寸分布（全量 1500 张）：640×640: 1500 张
+  全量图像尺寸分布：640×640: 3001 张；解码失败：0
+  全量通道数：{'1': 2939, '3': 62}（1=单通道，3=三通道；三通道中三通道完全相同 61 张，通道有差异 1 张）
+  全量 dtype：{'uint8': 3001}
+  抽样 50 对：模板/待检同尺寸 50/50
+  抽检通道数：{'1': 98, '3': 2}
+  抽检 dtype：{'uint8': 100}
+  抽检模板尺寸：640×640: 50 张
+
+[标注]
+  标注文件：1500；空文件：0
+  每文件行数：min=1, median=7.0, max=15, mean=6.68
+  分隔符判定：{'whitespace': 10013}
+  列数分布：{5: 10013}
+  x1<x2 比例：10013/10013；y1<y2 比例：10013/10013
+  负坐标：0；越界：0；非整数：0；坏行/列数错误：0
+  原始 type_id 集合：[1, 2, 3, 4, 5, 6]
+  首 3 行原文：['466 441 493 470 3', '454 300 493 396 2', '331 248 364 283 4']
+  类型直方图（有效 GT）：{'mousebite': 1965, 'short': 1506, 'spur': 1625, 'copper': 1474, 'pin_hole': 1501, 'open': 1942}
+  每图缺陷数：min=1, median=7.0, max=15, mean=6.68
+
+[划分]
+  官方列表存在：True；来源：official；is_official=True
+  trainval.txt: 1000 行；首 3 行：['group20085/20085/20085000.jpg group20085/20085_not/20085000.txt', 'group20085/20085/20085001.jpg group20085/20085_not/20085001.txt', 'group20085/20085/20085002.jpg group20085/20085_not/20085002.txt']
+  test.txt: 500 行；首 3 行：['group20085/20085/20085291.jpg group20085/20085_not/20085291.txt', 'group20085/20085/20085292.jpg group20085/20085_not/20085292.txt', 'group20085/20085/20085293.jpg group20085/20085_not/20085293.txt']
+  划分计数：{'dev': 1000, 'test': 500}
+
+[极性验证]
+  抽样 GT 框：6873；有效计算：6873；跳过：0
+  open      n=1283  mean>+5=99.1% mean<-5=0.0% neutral=0.9% 预期方向=negative 一致率=0.0%
+  short     n=1028  mean>+5=0.2% mean<-5=98.7% neutral=1.1% 预期方向=positive 一致率=0.2%
+  mousebite n=1379  mean>+5=90.7% mean<-5=2.0% neutral=7.3% 预期方向=negative 一致率=2.0%
+  spur      n=1142  mean>+5=1.2% mean<-5=94.7% neutral=4.0% 预期方向=positive 一致率=1.2%
+  copper    n=1010  mean>+5=0.1% mean<-5=99.7% neutral=0.2% 预期方向=positive 一致率=0.1%
+  pin_hole  n=1031  mean>+5=98.4% mean<-5=0.5% neutral=1.2% 预期方向=negative 一致率=0.5%
+  copper_is_bright 建议：False（missing 类框内 mean(test-template) 多数为正，extra 类多数为负）
+
+[告警]
+  - MISSING_TEST: 模板 90100034 没有对应待检图，已忽略 D:\harness\datasets\DeepPCB\PCBData\group90100\90100\90100034_temp.jpg
+========================================================================
+Traceback (most recent call last):
+  File "C:\Users\裴俊婷\Desktop\课设\pcb-review-system\data\eval\reeval_20261221_101303\run.py", line 43, in <module>
+    write_json(HERE / "dataset_inspection.json", data)
+  File "C:\Users\裴俊婷\Desktop\课设\pcb-review-system\data\eval\reeval_20261221_101303\run.py", line 20, in write_json
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type WindowsPath is not JSON serializable
+========================================================================
+DeepPCB 实测摘要
+========================================================================
+[目录树（前 3 层，每目录最多 5 项）]
+DeepPCB/
+├── PCBData/
+│   ├── group00041/
+│   ├── group12000/
+│   ├── group12100/
+│   ├── group12300/
+│   ├── group13000/
+│   └── …（其余 8 项省略）
+├── evaluation/
+│   ├── gt.zip
+│   ├── readme.txt
+│   ├── rrc_evaluation_funcs.py
+│   └── script.py
+├── fig/
+│   ├── result/
+│   │   └── …（其余 3 项省略）
+│   ├── tools/
+│   ├── CountPCB.png
+│   ├── template.jpg
+│   └── test.jpg
+├── tools/
+│   ├── PCBAnnotationTool/
+│   │   └── …（其余 12 项省略）
+│   ├── examples/
+│   └── README.md
+├── LICENSE
+└── …（其余 1 项省略）
+
+[文件计数（整个数据集根目录）]
+  .jpg: 3017
+  .jpeg: 0
+  .png: 4
+  .txt: 1504
+[文件计数（PCBData/）]
+  .jpg: 3001
+  .jpeg: 0
+  .png: 0
+  .txt: 1502
+
+[图对识别]
+  模板图（*_temp）：1501
+  待检图（*_test 或无后缀）：1500（_test 1500，无后缀 0）
+  标注文件：1500
+  完整图对（模板+待检+标注）：1500
+  只有模板：1；只有待检：0；仅有标注：0
+  图对缺标注：0；缺待检：1；未进入图对的图像：0
+
+[图像属性]
+  全部模板解码失败：0
+  模板尺寸分布（全量 1500 张）：640×640: 1500 张
+  全量图像尺寸分布：640×640: 3001 张；解码失败：0
+  全量通道数：{'1': 2939, '3': 62}（1=单通道，3=三通道；三通道中三通道完全相同 61 张，通道有差异 1 张）
+  全量 dtype：{'uint8': 3001}
+  抽样 50 对：模板/待检同尺寸 50/50
+  抽检通道数：{'1': 98, '3': 2}
+  抽检 dtype：{'uint8': 100}
+  抽检模板尺寸：640×640: 50 张
+
+[标注]
+  标注文件：1500；空文件：0
+  每文件行数：min=1, median=7.0, max=15, mean=6.68
+  分隔符判定：{'whitespace': 10013}
+  列数分布：{5: 10013}
+  x1<x2 比例：10013/10013；y1<y2 比例：10013/10013
+  负坐标：0；越界：0；非整数：0；坏行/列数错误：0
+  原始 type_id 集合：[1, 2, 3, 4, 5, 6]
+  首 3 行原文：['466 441 493 470 3', '454 300 493 396 2', '331 248 364 283 4']
+  类型直方图（有效 GT）：{'mousebite': 1965, 'short': 1506, 'spur': 1625, 'copper': 1474, 'pin_hole': 1501, 'open': 1942}
+  每图缺陷数：min=1, median=7.0, max=15, mean=6.68
+
+[划分]
+  官方列表存在：True；来源：official；is_official=True
+  trainval.txt: 1000 行；首 3 行：['group20085/20085/20085000.jpg group20085/20085_not/20085000.txt', 'group20085/20085/20085001.jpg group20085/20085_not/20085001.txt', 'group20085/20085/20085002.jpg group20085/20085_not/20085002.txt']
+  test.txt: 500 行；首 3 行：['group20085/20085/20085291.jpg group20085/20085_not/20085291.txt', 'group20085/20085/20085292.jpg group20085/20085_not/20085292.txt', 'group20085/20085/20085293.jpg group20085/20085_not/20085293.txt']
+  划分计数：{'dev': 1000, 'test': 500}
+
+[极性验证]
+  抽样 GT 框：6873；有效计算：6873；跳过：0
+  open      n=1283  mean>+5=99.1% mean<-5=0.0% neutral=0.9% 预期方向=negative 一致率=0.0%
+  short     n=1028  mean>+5=0.2% mean<-5=98.7% neutral=1.1% 预期方向=positive 一致率=0.2%
+  mousebite n=1379  mean>+5=90.7% mean<-5=2.0% neutral=7.3% 预期方向=negative 一致率=2.0%
+  spur      n=1142  mean>+5=1.2% mean<-5=94.7% neutral=4.0% 预期方向=positive 一致率=1.2%
+  copper    n=1010  mean>+5=0.1% mean<-5=99.7% neutral=0.2% 预期方向=positive 一致率=0.1%
+  pin_hole  n=1031  mean>+5=98.4% mean<-5=0.5% neutral=1.2% 预期方向=negative 一致率=0.5%
+  copper_is_bright 建议：False（missing 类框内 mean(test-template) 多数为正，extra 类多数为负）
+
+[告警]
+  - MISSING_TEST: 模板 90100034 没有对应待检图，已忽略 D:\harness\datasets\DeepPCB\PCBData\group90100\90100\90100034_temp.jpg
+========================================================================
+Traceback (most recent call last):
+  File "C:\Users\裴俊婷\Desktop\课设\pcb-review-system\data\eval\reeval_20261221_101303\run.py", line 43, in <module>
+    write_json(HERE / "dataset_inspection.json", data)
+  File "C:\Users\裴俊婷\Desktop\课设\pcb-review-system\data\eval\reeval_20261221_101303\run.py", line 20, in write_json
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\裴俊婷\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\encoder.py", line 377, in _iterencode_dict
+    raise TypeError(f'keys must be str, int, float, bool or None, '
+TypeError: keys must be str, int, float, bool or None, not tuple
+========================================================================
+DeepPCB 实测摘要
+========================================================================
+[目录树（前 3 层，每目录最多 5 项）]
+DeepPCB/
+├── PCBData/
+│   ├── group00041/
+│   ├── group12000/
+│   ├── group12100/
+│   ├── group12300/
+│   ├── group13000/
+│   └── …（其余 8 项省略）
+├── evaluation/
+│   ├── gt.zip
+│   ├── readme.txt
+│   ├── rrc_evaluation_funcs.py
+│   └── script.py
+├── fig/
+│   ├── result/
+│   │   └── …（其余 3 项省略）
+│   ├── tools/
+│   ├── CountPCB.png
+│   ├── template.jpg
+│   └── test.jpg
+├── tools/
+│   ├── PCBAnnotationTool/
+│   │   └── …（其余 12 项省略）
+│   ├── examples/
+│   └── README.md
+├── LICENSE
+└── …（其余 1 项省略）
+
+[文件计数（整个数据集根目录）]
+  .jpg: 3017
+  .jpeg: 0
+  .png: 4
+  .txt: 1504
+[文件计数（PCBData/）]
+  .jpg: 3001
+  .jpeg: 0
+  .png: 0
+  .txt: 1502
+
+[图对识别]
+  模板图（*_temp）：1501
+  待检图（*_test 或无后缀）：1500（_test 1500，无后缀 0）
+  标注文件：1500
+  完整图对（模板+待检+标注）：1500
+  只有模板：1；只有待检：0；仅有标注：0
+  图对缺标注：0；缺待检：1；未进入图对的图像：0
+
+[图像属性]
+  全部模板解码失败：0
+  模板尺寸分布（全量 1500 张）：640×640: 1500 张
+  全量图像尺寸分布：640×640: 3001 张；解码失败：0
+  全量通道数：{'1': 2939, '3': 62}（1=单通道，3=三通道；三通道中三通道完全相同 61 张，通道有差异 1 张）
+  全量 dtype：{'uint8': 3001}
+  抽样 50 对：模板/待检同尺寸 50/50
+  抽检通道数：{'1': 98, '3': 2}
+  抽检 dtype：{'uint8': 100}
+  抽检模板尺寸：640×640: 50 张
+
+[标注]
+  标注文件：1500；空文件：0
+  每文件行数：min=1, median=7.0, max=15, mean=6.68
+  分隔符判定：{'whitespace': 10013}
+  列数分布：{5: 10013}
+  x1<x2 比例：10013/10013；y1<y2 比例：10013/10013
+  负坐标：0；越界：0；非整数：0；坏行/列数错误：0
+  原始 type_id 集合：[1, 2, 3, 4, 5, 6]
+  首 3 行原文：['466 441 493 470 3', '454 300 493 396 2', '331 248 364 283 4']
+  类型直方图（有效 GT）：{'mousebite': 1965, 'short': 1506, 'spur': 1625, 'copper': 1474, 'pin_hole': 1501, 'open': 1942}
+  每图缺陷数：min=1, median=7.0, max=15, mean=6.68
+
+[划分]
+  官方列表存在：True；来源：official；is_official=True
+  trainval.txt: 1000 行；首 3 行：['group20085/20085/20085000.jpg group20085/20085_not/20085000.txt', 'group20085/20085/20085001.jpg group20085/20085_not/20085001.txt', 'group20085/20085/20085002.jpg group20085/20085_not/20085002.txt']
+  test.txt: 500 行；首 3 行：['group20085/20085/20085291.jpg group20085/20085_not/20085291.txt', 'group20085/20085/20085292.jpg group20085/20085_not/20085292.txt', 'group20085/20085/20085293.jpg group20085/20085_not/20085293.txt']
+  划分计数：{'dev': 1000, 'test': 500}
+
+[极性验证]
+  抽样 GT 框：6873；有效计算：6873；跳过：0
+  open      n=1283  mean>+5=99.1% mean<-5=0.0% neutral=0.9% 预期方向=negative 一致率=0.0%
+  short     n=1028  mean>+5=0.2% mean<-5=98.7% neutral=1.1% 预期方向=positive 一致率=0.2%
+  mousebite n=1379  mean>+5=90.7% mean<-5=2.0% neutral=7.3% 预期方向=negative 一致率=2.0%
+  spur      n=1142  mean>+5=1.2% mean<-5=94.7% neutral=4.0% 预期方向=positive 一致率=1.2%
+  copper    n=1010  mean>+5=0.1% mean<-5=99.7% neutral=0.2% 预期方向=positive 一致率=0.1%
+  pin_hole  n=1031  mean>+5=98.4% mean<-5=0.5% neutral=1.2% 预期方向=negative 一致率=0.5%
+  copper_is_bright 建议：False（missing 类框内 mean(test-template) 多数为正，extra 类多数为负）
+
+[告警]
+  - MISSING_TEST: 模板 90100034 没有对应待检图，已忽略 D:\harness\datasets\DeepPCB\PCBData\group90100\90100\90100034_temp.jpg
+========================================================================

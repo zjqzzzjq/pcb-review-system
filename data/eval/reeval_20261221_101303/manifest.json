@@ -1,0 +1,200 @@
+{
+  "started_at": "2026-12-21T10:15:12.096211+08:00",
+  "dataset_root": "D:\\harness\\datasets\\DeepPCB",
+  "python_executable": "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "opencv_threads": 1,
+  "tuning_performed": false,
+  "source_hashes_before": {
+    "evaluate.py": "e48ea69537cc0ad2f629b8fed94990a41c049008328c4c773a90aa2ab8a90a54",
+    "config/default.toml": "ec1844246f233ea974c1291d60a585b2a0218e2a29b60d4e343ef937d5a4a587",
+    "pcbvision/__init__.py": "6defe2db077b60f10960dd23b9f87c8e5e35c69e4a3c17a7ba80b3f065da269d",
+    "pcbvision/calibrate.py": "eee304b4ba9f6594d21f319ea73deccfd8c8c4387ae25d54651519d47f7ada2b",
+    "pcbvision/candidates.py": "094e0d3778d0c5defa315122381bc756c9cdad32c167e4eb501becd6c2413279",
+    "pcbvision/config.py": "7dc756541c60d9125809d3837e907dcb8723dc73fe011ceb4a6c03b12f3abf56",
+    "pcbvision/detect.py": "aeaa041d14a1700fbae9d30c909153b9d4b9a944c2a2df71fef2b1f9d21aedc5",
+    "pcbvision/diff.py": "3b6184e68f8119b53b76c905a9ad30d024b9de2ec309f6286a0e6cb95f8c4b95",
+    "pcbvision/errors.py": "b3f65ba72b2631b5503c92e67d1054ed073a2d8e90d3b174cceb5a0806c549e6",
+    "pcbvision/imageio.py": "ab41a81eb6a206dff14f53cd01b1b9dcfe8d99141d704fe424b9650870d2d2f2",
+    "pcbvision/register.py": "83ba109afeceb5853bbf5e3884667d2ec197729342b9e86d8ff56fc58acc883b",
+    "pcbvision/topology.py": "2eba6f314db4a05fa5cb8f4bb685c7445928435fc0f55cdfa9cbd26bea2d0ef1",
+    "pcbvision/types.py": "108b2ce31b68efda5e1e1e283dcc2880ab68698364f719ef52cd75a054da6a7d",
+    "pcbdata/__init__.py": "00ed7cfd84ffb066da4fc469e7c281cd3da1cc829c9f79696572a68f47a81f90",
+    "pcbdata/deeppcb.py": "43a0537083bdc0718e50fc58015bae8f39351b43f3bfd56fa2a0938c0b302252",
+    "pcbdata/samples.py": "0ba78764c435f7c9ea17e3712871a61c3b2ffe3fde19f63a5030baed1b504b14",
+    "pcbdata/splits.py": "9893845040ea2a3723e408cc89ac01853507a550c3a7fdda1e8086cf9741005d",
+    "pcbdata/synthetic.py": "b5a0593c21646a2fec69703c2e0d97f36b363fa9bac3023019e518edbd284271"
+  },
+  "jobs": [
+    {
+      "name": "inspection",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--inspect",
+        "D:\\harness\\datasets\\DeepPCB"
+      ],
+      "started_at": "2026-12-21T10:15:12.203953+08:00",
+      "exit_code": 1,
+      "completed_at": "2026-12-21T10:15:45.051988+08:00"
+    },
+    {
+      "name": "inspection",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--inspect",
+        "D:\\harness\\datasets\\DeepPCB"
+      ],
+      "started_at": "2026-12-21T10:24:35.261706+08:00",
+      "exit_code": 1,
+      "completed_at": "2026-12-21T10:24:47.352258+08:00"
+    },
+    {
+      "name": "inspection",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--inspect",
+        "D:\\harness\\datasets\\DeepPCB"
+      ],
+      "started_at": "2026-12-21T10:25:49.968001+08:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-21T10:26:01.950305+08:00"
+    },
+    {
+      "name": "dev_full",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--evaluate",
+        "--deeppcb-root",
+        "D:\\harness\\datasets\\DeepPCB",
+        "--config",
+        "data\\eval\\reeval_20261221_101303\\config.toml",
+        "--split",
+        "dev",
+        "--gate-negatives",
+        "--shift-set",
+        "--clean-set",
+        "--out",
+        "data\\eval\\reeval_20261221_101303\\dev_full.json"
+      ],
+      "started_at": "2026-12-21T10:26:01.957536+08:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-21T10:28:25.671085+08:00"
+    },
+    {
+      "name": "test_full",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--evaluate",
+        "--deeppcb-root",
+        "D:\\harness\\datasets\\DeepPCB",
+        "--config",
+        "data\\eval\\reeval_20261221_101303\\config.toml",
+        "--split",
+        "test",
+        "--gate-negatives",
+        "--shift-set",
+        "--clean-set",
+        "--out",
+        "data\\eval\\reeval_20261221_101303\\test_full.json"
+      ],
+      "started_at": "2026-12-21T10:28:25.678473+08:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-21T10:29:43.923463+08:00"
+    },
+    {
+      "name": "dev_noreg",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--evaluate",
+        "--deeppcb-root",
+        "D:\\harness\\datasets\\DeepPCB",
+        "--config",
+        "data\\eval\\reeval_20261221_101303\\config.toml",
+        "--split",
+        "dev",
+        "--no-register",
+        "--shift-set",
+        "--out",
+        "data\\eval\\reeval_20261221_101303\\dev_noreg.json"
+      ],
+      "started_at": "2026-12-21T10:29:43.931134+08:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-21T10:30:06.715348+08:00"
+    },
+    {
+      "name": "test_noreg",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--evaluate",
+        "--deeppcb-root",
+        "D:\\harness\\datasets\\DeepPCB",
+        "--config",
+        "data\\eval\\reeval_20261221_101303\\config.toml",
+        "--split",
+        "test",
+        "--no-register",
+        "--out",
+        "data\\eval\\reeval_20261221_101303\\test_noreg.json"
+      ],
+      "started_at": "2026-12-21T10:30:06.722239+08:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-21T10:30:18.554631+08:00"
+    },
+    {
+      "name": "dev_calsim",
+      "command": [
+        "C:\\Users\\裴俊婷\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-u",
+        "data\\eval\\reeval_20261221_101303\\run.py",
+        "--evaluate",
+        "--deeppcb-root",
+        "D:\\harness\\datasets\\DeepPCB",
+        "--config",
+        "data\\eval\\reeval_20261221_101303\\config.toml",
+        "--split",
+        "dev",
+        "--calibration-sim",
+        "--out",
+        "data\\eval\\reeval_20261221_101303\\dev_calsim.json"
+      ],
+      "started_at": "2026-12-21T10:30:18.561828+08:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-21T10:32:41.825693+08:00"
+    }
+  ],
+  "source_hashes_after": {
+    "evaluate.py": "e48ea69537cc0ad2f629b8fed94990a41c049008328c4c773a90aa2ab8a90a54",
+    "config/default.toml": "ec1844246f233ea974c1291d60a585b2a0218e2a29b60d4e343ef937d5a4a587",
+    "pcbvision/__init__.py": "6defe2db077b60f10960dd23b9f87c8e5e35c69e4a3c17a7ba80b3f065da269d",
+    "pcbvision/calibrate.py": "eee304b4ba9f6594d21f319ea73deccfd8c8c4387ae25d54651519d47f7ada2b",
+    "pcbvision/candidates.py": "094e0d3778d0c5defa315122381bc756c9cdad32c167e4eb501becd6c2413279",
+    "pcbvision/config.py": "7dc756541c60d9125809d3837e907dcb8723dc73fe011ceb4a6c03b12f3abf56",
+    "pcbvision/detect.py": "aeaa041d14a1700fbae9d30c909153b9d4b9a944c2a2df71fef2b1f9d21aedc5",
+    "pcbvision/diff.py": "3b6184e68f8119b53b76c905a9ad30d024b9de2ec309f6286a0e6cb95f8c4b95",
+    "pcbvision/errors.py": "b3f65ba72b2631b5503c92e67d1054ed073a2d8e90d3b174cceb5a0806c549e6",
+    "pcbvision/imageio.py": "ab41a81eb6a206dff14f53cd01b1b9dcfe8d99141d704fe424b9650870d2d2f2",
+    "pcbvision/register.py": "83ba109afeceb5853bbf5e3884667d2ec197729342b9e86d8ff56fc58acc883b",
+    "pcbvision/topology.py": "2eba6f314db4a05fa5cb8f4bb685c7445928435fc0f55cdfa9cbd26bea2d0ef1",
+    "pcbvision/types.py": "108b2ce31b68efda5e1e1e283dcc2880ab68698364f719ef52cd75a054da6a7d",
+    "pcbdata/__init__.py": "00ed7cfd84ffb066da4fc469e7c281cd3da1cc829c9f79696572a68f47a81f90",
+    "pcbdata/deeppcb.py": "43a0537083bdc0718e50fc58015bae8f39351b43f3bfd56fa2a0938c0b302252",
+    "pcbdata/samples.py": "0ba78764c435f7c9ea17e3712871a61c3b2ffe3fde19f63a5030baed1b504b14",
+    "pcbdata/splits.py": "9893845040ea2a3723e408cc89ac01853507a550c3a7fdda1e8086cf9741005d",
+    "pcbdata/synthetic.py": "b5a0593c21646a2fec69703c2e0d97f36b363fa9bac3023019e518edbd284271"
+  },
+  "completed_at": "2026-12-21T10:32:41.832910+08:00",
+  "source_unchanged": true
+}

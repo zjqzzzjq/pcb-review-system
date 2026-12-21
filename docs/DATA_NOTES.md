@@ -1,6 +1,8 @@
 # DeepPCB 数据集实测笔记
 > 本文件是项目内关于数据集的唯一事实来源。任何代码不得依赖本文件之外的“记忆”。
 
+2026 年 12 月 21 日重新核验的数据统计与本文一致。本轮完整实测结果保存在 [重新实测记录](../data/eval/reeval_20261221_101303/dataset_inspection.md)，全部开发集 GT 的极性验证及原始统计见同目录 `dataset_inspection.json`。重新评测结果见 [评测报告](评测报告.md)。
+
 ## 1. 来源与许可
 
 - 下载来源：<https://github.com/tangsanli5201/DeepPCB>（`PCBData/` 目录）。

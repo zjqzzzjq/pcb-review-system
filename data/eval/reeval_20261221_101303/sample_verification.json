@@ -1,0 +1,112 @@
+{
+  "index_errors": [],
+  "samples": [
+    {
+      "sample_id": "s01",
+      "status": "ok",
+      "reason_code": null,
+      "n_candidates": 5,
+      "expected_status": "ok",
+      "status_matches": true,
+      "reason_matches": true,
+      "matched_gt": 5,
+      "passed": true
+    },
+    {
+      "sample_id": "s02",
+      "status": "ok",
+      "reason_code": null,
+      "n_candidates": 5,
+      "expected_status": "ok",
+      "status_matches": true,
+      "reason_matches": true,
+      "matched_gt": 5,
+      "passed": true
+    },
+    {
+      "sample_id": "s03",
+      "status": "ok",
+      "reason_code": null,
+      "n_candidates": 8,
+      "expected_status": "ok",
+      "status_matches": true,
+      "reason_matches": true,
+      "matched_gt": 8,
+      "passed": true
+    },
+    {
+      "sample_id": "s04",
+      "status": "ok",
+      "reason_code": null,
+      "n_candidates": 6,
+      "expected_status": "ok",
+      "status_matches": true,
+      "reason_matches": true,
+      "matched_gt": 6,
+      "passed": true
+    },
+    {
+      "sample_id": "s05",
+      "status": "ok",
+      "reason_code": null,
+      "n_candidates": 8,
+      "expected_status": "ok",
+      "status_matches": true,
+      "reason_matches": true,
+      "matched_gt": 8,
+      "passed": true
+    },
+    {
+      "sample_id": "s06",
+      "status": "ok",
+      "reason_code": null,
+      "n_candidates": 5,
+      "expected_status": "ok",
+      "status_matches": true,
+      "reason_matches": true,
+      "matched_gt": 5,
+      "passed": true
+    },
+    {
+      "sample_id": "s07",
+      "status": "no_candidate",
+      "reason_code": null,
+      "n_candidates": 0,
+      "expected_status": "no_candidate",
+      "status_matches": true,
+      "reason_matches": true,
+      "passed": true
+    },
+    {
+      "sample_id": "s08",
+      "status": "registration_failed",
+      "reason_code": "LOW_SHIFT_OVERFLOW",
+      "n_candidates": 0,
+      "expected_status": "registration_failed",
+      "status_matches": true,
+      "reason_matches": true,
+      "passed": true
+    },
+    {
+      "sample_id": "s09",
+      "status": "registration_failed",
+      "reason_code": "LOW_SHIFT_OVERFLOW",
+      "n_candidates": 0,
+      "expected_status": "registration_failed",
+      "status_matches": true,
+      "reason_matches": true,
+      "passed": true
+    },
+    {
+      "sample_id": "s10",
+      "status": "ok",
+      "reason_code": null,
+      "n_candidates": 5,
+      "expected_status": "ok",
+      "status_matches": true,
+      "reason_matches": true,
+      "matched_gt": 5,
+      "passed": true
+    }
+  ]
+}

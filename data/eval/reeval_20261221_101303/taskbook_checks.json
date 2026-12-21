@@ -1,0 +1,870 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "opencv": "4.14.0",
+    "opencv_threads": 1,
+    "numpy": "2.3.5",
+    "platform": "Windows-11-10.0.22000-SP0"
+  },
+  "config_hash": "37e154ddf662f07f",
+  "gate_shift_method": "shift_image(test, 80, 0), BORDER_REFLECT_101",
+  "shift_selection": "first 100 pairs sorted by pair_id",
+  "gate": {
+    "dev": {
+      "n_mismatch": 100,
+      "mismatch_passed": 0,
+      "mismatch_source": "dev_full.json",
+      "n_shift80": 30,
+      "shift80_passed": 0,
+      "rows": [
+        {
+          "pair_id": "00041000",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041001",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041002",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041003",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041004",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041005",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041006",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041007",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041008",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041009",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041010",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041011",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041012",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041013",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041014",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041015",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041016",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041017",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041018",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041019",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041020",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041021",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041022",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041023",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041024",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041025",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041026",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041027",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041028",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041029",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        }
+      ],
+      "gate_accuracy": 1.0
+    },
+    "test": {
+      "n_mismatch": 100,
+      "mismatch_passed": 0,
+      "mismatch_source": "test_full.json",
+      "n_shift80": 30,
+      "shift80_passed": 0,
+      "rows": [
+        {
+          "pair_id": "00041200",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041201",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041202",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041203",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041204",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041205",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041206",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041207",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041208",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041209",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041210",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041211",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041212",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041213",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041214",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041215",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041216",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041217",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041218",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041219",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "00041220",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000001",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000017",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000038",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000052",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000068",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000085",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000102",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000119",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        },
+        {
+          "pair_id": "12000136",
+          "status": "registration_failed",
+          "reason_code": "LOW_SHIFT_OVERFLOW",
+          "n_candidates": 0
+        }
+      ],
+      "gate_accuracy": 1.0
+    }
+  },
+  "shift_set": {
+    "enabled": {
+      "config_hash": "37e154ddf662f07f",
+      "pair_ids": [
+        "00041000",
+        "00041001",
+        "00041002",
+        "00041003",
+        "00041004",
+        "00041005",
+        "00041006",
+        "00041007",
+        "00041008",
+        "00041009",
+        "00041010",
+        "00041011",
+        "00041012",
+        "00041013",
+        "00041014",
+        "00041015",
+        "00041016",
+        "00041017",
+        "00041018",
+        "00041019",
+        "00041020",
+        "00041021",
+        "00041022",
+        "00041023",
+        "00041024",
+        "00041025",
+        "00041026",
+        "00041027",
+        "00041028",
+        "00041029",
+        "00041030",
+        "00041031",
+        "00041032",
+        "00041033",
+        "00041034",
+        "00041035",
+        "00041036",
+        "00041037",
+        "00041038",
+        "00041039",
+        "00041040",
+        "00041041",
+        "00041042",
+        "00041043",
+        "00041044",
+        "00041045",
+        "00041046",
+        "00041047",
+        "00041048",
+        "00041049",
+        "00041050",
+        "00041051",
+        "00041052",
+        "00041053",
+        "00041054",
+        "00041055",
+        "00041056",
+        "00041057",
+        "00041058",
+        "00041059",
+        "00041060",
+        "00041061",
+        "00041062",
+        "00041063",
+        "00041064",
+        "00041065",
+        "00041066",
+        "00041067",
+        "00041068",
+        "00041069",
+        "00041070",
+        "00041071",
+        "00041072",
+        "00041073",
+        "00041074",
+        "00041075",
+        "00041076",
+        "00041077",
+        "00041078",
+        "00041079",
+        "00041080",
+        "00041081",
+        "00041082",
+        "00041083",
+        "00041084",
+        "00041085",
+        "00041086",
+        "00041087",
+        "00041088",
+        "00041089",
+        "00041090",
+        "00041091",
+        "00041092",
+        "00041093",
+        "00041094",
+        "00041095",
+        "00041096",
+        "00041097",
+        "00041098",
+        "00041099"
+      ],
+      "metrics": {
+        "0.5": {
+          "iou_threshold": 0.5,
+          "core_centers_in_gt": 765,
+          "n_images": 100,
+          "n_gt": 769,
+          "n_cand": 768,
+          "tp": 764,
+          "fp": 4,
+          "fn": 5,
+          "recall": 0.9934980494148244,
+          "precision": 0.9947916666666666,
+          "f1": 0.9941444372153546,
+          "false_alarms_per_image": 0.04,
+          "recall_by_type": {
+            "open": {
+              "gt": 138,
+              "tp": 138,
+              "recall": 1.0
+            },
+            "short": {
+              "gt": 107,
+              "tp": 107,
+              "recall": 1.0
+            },
+            "mousebite": {
+              "gt": 163,
+              "tp": 160,
+              "recall": 0.9815950920245399
+            },
+            "spur": {
+              "gt": 126,
+              "tp": 126,
+              "recall": 1.0
+            },
+            "copper": {
+              "gt": 122,
+              "tp": 121,
+              "recall": 0.9918032786885246
+            },
+            "pin_hole": {
+              "gt": 113,
+              "tp": 112,
+              "recall": 0.9911504424778761
+            }
+          },
+          "polarity_accuracy": 1.0,
+          "polarity_correct": 764,
+          "polarity_wrong": 0,
+          "polarity_mixed": 0,
+          "status_counts": {
+            "ok": 99,
+            "no_candidate": 0,
+            "registration_failed": 1
+          },
+          "registration_failed_reasons": {
+            "LOW_SHIFT_OVERFLOW": 1
+          },
+          "timing_ms": {
+            "detect_mean": 77.578156999989,
+            "detect_median": 72.94529999990118,
+            "detect_p95": 97.70108000006985,
+            "registration_mean": 62.070792000022266,
+            "wall_mean": 77.8743600000189
+          },
+          "images_per_second": 12.890226304295187
+        },
+        "0.33": {
+          "iou_threshold": 0.33,
+          "core_centers_in_gt": 765,
+          "n_images": 100,
+          "n_gt": 769,
+          "n_cand": 768,
+          "tp": 765,
+          "fp": 3,
+          "fn": 4,
+          "recall": 0.9947984395318595,
+          "precision": 0.99609375,
+          "f1": 0.9954456733897202,
+          "false_alarms_per_image": 0.03,
+          "recall_by_type": {
+            "open": {
+              "gt": 138,
+              "tp": 138,
+              "recall": 1.0
+            },
+            "short": {
+              "gt": 107,
+              "tp": 107,
+              "recall": 1.0
+            },
+            "mousebite": {
+              "gt": 163,
+              "tp": 161,
+              "recall": 0.9877300613496932
+            },
+            "spur": {
+              "gt": 126,
+              "tp": 126,
+              "recall": 1.0
+            },
+            "copper": {
+              "gt": 122,
+              "tp": 121,
+              "recall": 0.9918032786885246
+            },
+            "pin_hole": {
+              "gt": 113,
+              "tp": 112,
+              "recall": 0.9911504424778761
+            }
+          },
+          "polarity_accuracy": 1.0,
+          "polarity_correct": 765,
+          "polarity_wrong": 0,
+          "polarity_mixed": 0,
+          "status_counts": {
+            "ok": 99,
+            "no_candidate": 0,
+            "registration_failed": 1
+          },
+          "registration_failed_reasons": {
+            "LOW_SHIFT_OVERFLOW": 1
+          },
+          "timing_ms": {
+            "detect_mean": 77.578156999989,
+            "detect_median": 72.94529999990118,
+            "detect_p95": 97.70108000006985,
+            "registration_mean": 62.070792000022266,
+            "wall_mean": 77.8743600000189
+          },
+          "images_per_second": 12.890226304295187
+        }
+      }
+    },
+    "disabled": {
+      "config_hash": "7f46d71cb6456835",
+      "pair_ids": [
+        "00041000",
+        "00041001",
+        "00041002",
+        "00041003",
+        "00041004",
+        "00041005",
+        "00041006",
+        "00041007",
+        "00041008",
+        "00041009",
+        "00041010",
+        "00041011",
+        "00041012",
+        "00041013",
+        "00041014",
+        "00041015",
+        "00041016",
+        "00041017",
+        "00041018",
+        "00041019",
+        "00041020",
+        "00041021",
+        "00041022",
+        "00041023",
+        "00041024",
+        "00041025",
+        "00041026",
+        "00041027",
+        "00041028",
+        "00041029",
+        "00041030",
+        "00041031",
+        "00041032",
+        "00041033",
+        "00041034",
+        "00041035",
+        "00041036",
+        "00041037",
+        "00041038",
+        "00041039",
+        "00041040",
+        "00041041",
+        "00041042",
+        "00041043",
+        "00041044",
+        "00041045",
+        "00041046",
+        "00041047",
+        "00041048",
+        "00041049",
+        "00041050",
+        "00041051",
+        "00041052",
+        "00041053",
+        "00041054",
+        "00041055",
+        "00041056",
+        "00041057",
+        "00041058",
+        "00041059",
+        "00041060",
+        "00041061",
+        "00041062",
+        "00041063",
+        "00041064",
+        "00041065",
+        "00041066",
+        "00041067",
+        "00041068",
+        "00041069",
+        "00041070",
+        "00041071",
+        "00041072",
+        "00041073",
+        "00041074",
+        "00041075",
+        "00041076",
+        "00041077",
+        "00041078",
+        "00041079",
+        "00041080",
+        "00041081",
+        "00041082",
+        "00041083",
+        "00041084",
+        "00041085",
+        "00041086",
+        "00041087",
+        "00041088",
+        "00041089",
+        "00041090",
+        "00041091",
+        "00041092",
+        "00041093",
+        "00041094",
+        "00041095",
+        "00041096",
+        "00041097",
+        "00041098",
+        "00041099"
+      ],
+      "metrics": {
+        "0.5": {
+          "iou_threshold": 0.5,
+          "core_centers_in_gt": 761,
+          "n_images": 100,
+          "n_gt": 769,
+          "n_cand": 1690,
+          "tp": 752,
+          "fp": 938,
+          "fn": 17,
+          "recall": 0.9778933680104032,
+          "precision": 0.44497041420118344,
+          "f1": 0.6116307442049614,
+          "false_alarms_per_image": 9.38,
+          "recall_by_type": {
+            "open": {
+              "gt": 138,
+              "tp": 134,
+              "recall": 0.9710144927536232
+            },
+            "short": {
+              "gt": 107,
+              "tp": 104,
+              "recall": 0.9719626168224299
+            },
+            "mousebite": {
+              "gt": 163,
+              "tp": 157,
+              "recall": 0.9631901840490797
+            },
+            "spur": {
+              "gt": 126,
+              "tp": 122,
+              "recall": 0.9682539682539683
+            },
+            "copper": {
+              "gt": 122,
+              "tp": 122,
+              "recall": 1.0
+            },
+            "pin_hole": {
+              "gt": 113,
+              "tp": 113,
+              "recall": 1.0
+            }
+          },
+          "polarity_accuracy": 1.0,
+          "polarity_correct": 752,
+          "polarity_wrong": 0,
+          "polarity_mixed": 0,
+          "status_counts": {
+            "ok": 100,
+            "no_candidate": 0,
+            "registration_failed": 0
+          },
+          "registration_failed_reasons": {},
+          "timing_ms": {
+            "detect_mean": 18.725600000025224,
+            "detect_median": 16.801199999918026,
+            "detect_p95": 29.52064999981303,
+            "registration_mean": 1.3495840000041426,
+            "wall_mean": 19.016933000025347
+          },
+          "images_per_second": 53.402828213710265
+        },
+        "0.33": {
+          "iou_threshold": 0.33,
+          "core_centers_in_gt": 761,
+          "n_images": 100,
+          "n_gt": 769,
+          "n_cand": 1690,
+          "tp": 760,
+          "fp": 930,
+          "fn": 9,
+          "recall": 0.988296488946684,
+          "precision": 0.44970414201183434,
+          "f1": 0.618137454249695,
+          "false_alarms_per_image": 9.3,
+          "recall_by_type": {
+            "open": {
+              "gt": 138,
+              "tp": 137,
+              "recall": 0.9927536231884058
+            },
+            "short": {
+              "gt": 107,
+              "tp": 105,
+              "recall": 0.9813084112149533
+            },
+            "mousebite": {
+              "gt": 163,
+              "tp": 160,
+              "recall": 0.9815950920245399
+            },
+            "spur": {
+              "gt": 126,
+              "tp": 123,
+              "recall": 0.9761904761904762
+            },
+            "copper": {
+              "gt": 122,
+              "tp": 122,
+              "recall": 1.0
+            },
+            "pin_hole": {
+              "gt": 113,
+              "tp": 113,
+              "recall": 1.0
+            }
+          },
+          "polarity_accuracy": 0.9947368421052631,
+          "polarity_correct": 756,
+          "polarity_wrong": 4,
+          "polarity_mixed": 0,
+          "status_counts": {
+            "ok": 100,
+            "no_candidate": 0,
+            "registration_failed": 0
+          },
+          "registration_failed_reasons": {},
+          "timing_ms": {
+            "detect_mean": 18.725600000025224,
+            "detect_median": 16.801199999918026,
+            "detect_p95": 29.52064999981303,
+            "registration_mean": 1.3495840000041426,
+            "wall_mean": 19.016933000025347
+          },
+          "images_per_second": 53.402828213710265
+        }
+      }
+    }
+  }
+}

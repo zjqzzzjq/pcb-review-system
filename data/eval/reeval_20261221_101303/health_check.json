@@ -1,0 +1,9 @@
+{
+  "method": "in_process_TestClient",
+  "http_status": 200,
+  "response": {
+    "status": "ok",
+    "version": "1.0.0",
+    "config_hash": "37e154ddf662f07f"
+  }
+}
