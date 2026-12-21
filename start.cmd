@@ -22,6 +22,9 @@ if not errorlevel 1 goto serve
 copy /y requirements.lock.txt ".venv\pcb-requirements.lock" >nul || goto failed
 
 :serve
+rem 关闭旧的本地 8000 端口进程，避免新代码被旧服务占用
+for /f "tokens=5" %%P in ('netstat -ano ^| findstr /R /C:"127.0.0.1:8000 .*LISTENING"') do taskkill /PID %%P /F >nul 2>&1
+timeout /t 1 /nobreak >nul
 ".venv\Scripts\python.exe" app.py
 if errorlevel 1 goto failed
 exit /b 0

@@ -91,3 +91,19 @@ body.space-pan .canvas-wrap canvas:active{cursor:grabbing!important}
 #detail-summary:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;background:#f6f8fa;color:#354352;font-size:12px}
 #detail-summary span::before{content:"";display:inline-block;width:10px;height:7px;margin-right:5px;border:2px solid #a6efeb;outline:1px solid #101712;vertical-align:middle}
 .sample-delete-confirm:focus-visible,.sample-delete-overlay button:focus-visible{outline:3px solid #b83a3155;outline-offset:2px;}
+
+/* Clipboard upload interaction */
+.dropzone.paste-target{border-color:#0969da;background:#f6faff;box-shadow:0 0 0 3px #0969da22}
+.dropzone.paste-target .drop-icon{background:#ddf4ff;border-color:#b6e3ff;color:#0550ae}
+.dropzone:focus-visible{outline:3px solid #0969da55;outline-offset:2px}
+.paste-help{display:flex;align-items:center;gap:8px;margin:-1px 0 14px;color:#656d76;font-size:11px}
+.paste-help-icon{display:grid;place-items:center;width:20px;height:20px;border:1px solid #d0d7de;border-radius:5px;background:#f6f8fa;color:#57606a;font:12px Consolas,monospace}
+.paste-help kbd{padding:2px 5px;border:1px solid #d0d7de;border-bottom-width:2px;border-radius:4px;background:#fff;color:#424a53;font:10px Consolas,monospace}
+/* Upload zone keeps file selection on the plus button. */
+.dropzone{cursor:default}
+.dropzone .upload-trigger{position:relative;display:grid;place-items:center;cursor:pointer;appearance:none;-webkit-appearance:none;background:#fff;border:1px solid #d0d7de;border-radius:6px;color:#57606a;font-size:0;line-height:1;padding:0}
+.dropzone .upload-trigger::before,.dropzone .upload-trigger::after{content:"";position:absolute;left:50%;top:50%;display:block;background:currentColor;border-radius:1px;transform:translate(-50%,-50%)}
+.dropzone .upload-trigger::before{width:10px;height:1px}
+.dropzone .upload-trigger::after{width:1px;height:10px}
+.dropzone .upload-trigger:hover{background:#f6faff;border-color:#0969da;color:#0550ae}
+.dropzone .upload-trigger:focus-visible{outline:2px solid #0969da66;outline-offset:3px}

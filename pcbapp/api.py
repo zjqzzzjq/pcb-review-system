@@ -6,7 +6,7 @@ import logging
 from typing import Any
 
 import cv2
-from fastapi import APIRouter, FastAPI, File, Form, Query, UploadFile
+from fastapi import APIRouter, FastAPI, File, Form, Query, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -78,6 +78,13 @@ def create_app(settings: Settings | None = None, detector=None) -> FastAPI:
     settings = settings or Settings()
     service = TaskService(settings, detector)
     app = FastAPI(title="PCB 裸板外观缺陷筛查与复核系统", version=__version__)
+
+    @app.middleware("http")
+    async def disable_stale_web_cache(request: Request, call_next):
+        response = await call_next(request)
+        if request.url.path == "/" or request.url.path.startswith(("/css/", "/js/")):
+            response.headers["Cache-Control"] = "no-store"
+        return response
     app.add_middleware(_CatchAllMiddleware)
     app.state.service = service
     app.state.settings = settings
